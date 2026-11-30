@@ -161,10 +161,26 @@ textarea{width:100%;min-height:140px;font:16px/1.4 ui-monospace,Menlo,monospace;
 .fe{display:grid;grid-template-columns:1fr 30px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
 .fe:first-child{border-top:0}
 .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;text-align:center}
-.act{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
-.act th{font-size:11px;font-weight:600;color:var(--muted);text-align:right;padding:4px 2px}
-.act th:first-child,.act td:first-child{text-align:left}
-.act td{text-align:right;padding:6px 2px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.act{width:100%;border-collapse:separate;border-spacing:1px 0;font-size:13px;margin-top:12px;table-layout:fixed}
+.act th{font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0 6px}
+.act th:first-child,.act td:first-child{text-align:left;width:40px}
+.act td{text-align:center;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+/* v0.30 : couleurs des catégories (totaux et tableau d'activité) */
+.c-ops{--k:var(--c-ops);--kb:var(--c-ops-bg);--kt:#fdf8e0}
+.c-dispo,.c-prep{--k:var(--c-dispo);--kb:var(--c-dispo-bg);--kt:#f0f0f3}
+.c-tt{--k:var(--c-tt);--kb:var(--c-tt-bg);--kt:#e6f6f9}
+.c-form{--k:var(--c-form);--kb:var(--c-form-bg);--kt:#eff3df}
+.c-desc{--k:var(--c-desc);--kb:var(--c-desc-bg);--kt:#f7f7f8}
+.c-rap{--k:#fff;--kb:#e8590c;--kt:#fde9dd}
+.c-ex{--k:#fff;--kb:var(--c-ex-bg);--kt:#fbe2e0}
+.c-garde{--k:var(--pos);--kb:#e3efe7;--kt:#f1f7f3}
+.c-sport{--k:#000;--kb:#fff;--kt:transparent}
+.cl{display:inline-block;max-width:100%;padding:2px 9px;border-radius:999px;background:var(--kb);color:var(--k);font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-sport .cl,.c-sport.cl{border:1px solid #2b2230}
+.act th .cl{display:block;padding:3px 0;margin:0;font-size:9px;letter-spacing:-.2px;border-radius:6px;overflow:visible;text-overflow:clip}
+.totals .cl{font-size:13px;padding:2px 7px;white-space:normal;line-height:1.25;border-radius:10px}
+.act td[class*="c-"]{background:var(--kt)}
+.act tr.tot td[class*="c-"]{background:var(--kb);color:var(--k)}
 .act td.z{color:#c9c0cc}
 .act tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .totals .n{font-size:24px;font-weight:700}
@@ -308,15 +324,15 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
     <div class="card">
       <strong data-i18n="m.totals"></strong>
       <div class="totals" style="margin-top:10px">
-        <div><div class="n" id="tOps">0</div><div class="small" data-i18n="t.ops"></div></div>
-        <div><div class="n" id="tDispo">0</div><div class="small" data-i18n="t.dispo"></div></div>
-        <div><div class="n" id="tTT">0</div><div class="small" data-i18n="t.tt"></div></div>
-        <div><div class="n" id="tPrep">0</div><div class="small" data-i18n="t.prep"></div></div>
-        <div><div class="n" id="tForm">0</div><div class="small" data-i18n="t.form"></div></div>
-        <div><div class="n" id="tDesc">0</div><div class="small" data-i18n="t.desc"></div></div>
-        <div><div class="n" id="tRap">0</div><div class="small" data-i18n="t.rap"></div></div>
-        <div><div class="n" id="tEx">0</div><div class="small" data-i18n="t.ex"></div></div>
-        <div><div class="n" id="tRapp">0</div><div class="small" data-i18n="t.rapp"></div></div>
+        <div><div class="n" id="tOps">0</div><div class="small"><span class="cl c-ops" data-i18n="t.ops"></span></div></div>
+        <div><div class="n" id="tDispo">0</div><div class="small"><span class="cl c-dispo" data-i18n="t.dispo"></span></div></div>
+        <div><div class="n" id="tTT">0</div><div class="small"><span class="cl c-tt" data-i18n="t.tt"></span></div></div>
+        <div><div class="n" id="tPrep">0</div><div class="small"><span class="cl c-prep" data-i18n="t.prep"></span></div></div>
+        <div><div class="n" id="tForm">0</div><div class="small"><span class="cl c-form" data-i18n="t.form"></span></div></div>
+        <div><div class="n" id="tDesc">0</div><div class="small"><span class="cl c-desc" data-i18n="t.desc"></span></div></div>
+        <div><div class="n" id="tRap">0</div><div class="small"><span class="cl c-rap" data-i18n="t.rap"></span></div></div>
+        <div><div class="n" id="tEx">0</div><div class="small"><span class="cl c-ex" data-i18n="t.ex"></span></div></div>
+        <div><div class="n" id="tRapp">0</div><div class="small"><span class="cl c-garde" data-i18n="t.rapp"></span></div></div>
       </div>
       <div class="small" id="tOther" style="margin-top:10px;text-align:center"></div>
       <div class="small" id="tSportL" style="margin-top:6px;text-align:center"></div>
@@ -501,7 +517,7 @@ fr:{
 "r.bktxt":"Tes données restent uniquement sur ce téléphone. Enregistre régulièrement une sauvegarde : un fichier que tu ranges dans Fichiers (iCloud Drive), ton Drive ou que tu t'envoies par mail.",
 "r.bkfile":"Enregistrer une sauvegarde","r.bkopen":"Restaurer depuis un fichier","r.bkother":"Autre méthode : copier / coller",
 "r.bkcopy":"Copier la sauvegarde","r.bkpaste":"Colle ici une sauvegarde","r.bkload":"Restaurer cette sauvegarde",
-"r.version":"Version 0.29 · aucune donnée envoyée · rien d'autre que des horaires.",
+"r.version":"Version 0.30 · aucune donnée envoyée · rien d'autre que des horaires.",
 "nav.jour":"Jour","nav.mois":"Mois","nav.recap":"Récap","nav.reg":"Réglages",
 
 "s.s":"Service","s.r":"Rappel","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Congé","y.z":"Z","y.ex":"EX",
@@ -640,7 +656,7 @@ nl:{
 "r.bktxt":"Je gegevens blijven enkel op deze telefoon. Maak regelmatig een back-up: een bestand dat je bewaart in Bestanden (iCloud Drive), in je Drive of dat je naar jezelf mailt.",
 "r.bkfile":"Back-up opslaan","r.bkopen":"Herstellen vanuit een bestand","r.bkother":"Andere methode: kopiëren / plakken",
 "r.bkcopy":"Back-up kopiëren","r.bkpaste":"Plak hier een back-up","r.bkload":"Deze back-up herstellen",
-"r.version":"Versie 0.29 · geen gegevens verstuurd · enkel uurroosters.",
+"r.version":"Versie 0.30 · geen gegevens verstuurd · enkel uurroosters.",
 "nav.jour":"Dag","nav.mois":"Maand","nav.recap":"Overzicht","nav.reg":"Instellingen",
 
 "s.s":"Dienst","s.r":"Oproep","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Verlof","y.z":"Z","y.ex":"EX",
@@ -1290,23 +1306,23 @@ function renderAct(Y){
   for(var m=0;m<12;m++){
     var c=monthStats(Y,m).c;
     Object.keys(c.prepBy).forEach(function(n){by[n]=(by[n]||0)+c.prepBy[n]});
-    rows+='<tr><td>'+cap(MC[m])+'</td>'+F.map(function(f){tot[f[0]]+=c[f[0]];return '<td class="'+(c[f[0]]?"":"z")+'">'+num(c[f[0]])+'</td>'}).join("")+'</tr>';
+    rows+='<tr><td>'+cap(MC[m])+'</td>'+F.map(function(f){tot[f[0]]+=c[f[0]];return '<td class="c-'+f[0]+(c[f[0]]?"":" z")+'">'+num(c[f[0]])+'</td>'}).join("")+'</tr>';
   }
   var h='<strong>'+esc(t("a.title",Y))+'</strong>';
   h+='<div class="totals" style="margin-top:12px">'+
-    '<div><div class="n">'+tot.ops+'</div><div class="small">'+esc(t("t.ops"))+'</div></div>'+
-    '<div><div class="n">'+tot.dispo+'</div><div class="small">'+esc(t("t.dispo"))+'</div></div>'+
-    '<div><div class="n">'+tot.tt+'</div><div class="small">'+esc(t("t.tt"))+'</div></div>'+
-    '<div><div class="n">'+tot.prep+'</div><div class="small">'+esc(t("t.prep"))+'</div></div>'+
-    '<div><div class="n">'+tot.form+'</div><div class="small">'+esc(t("t.form"))+'</div></div>'+
-    '<div><div class="n">'+tot.desc+'</div><div class="small">'+esc(t("t.desc"))+'</div></div>'+
-    '<div><div class="n">'+tot.rap+'</div><div class="small">'+esc(t("t.rap"))+'</div></div>'+
-    '<div><div class="n">'+tot.ex+'</div><div class="small">'+esc(t("t.ex"))+'</div></div>'+
-    '<div><div class="n">'+tot.garde+'</div><div class="small">'+esc(t("t.rapp"))+'</div></div>'+
-    '<div><div class="n">'+num(tot.sport)+' '+t("u.h")+'</div><div class="small">'+esc(t("sp.tag"))+'</div></div></div>';
+    '<div><div class="n">'+tot.ops+'</div><div class="small"><span class="cl c-ops">'+esc(t("t.ops"))+'</span></div></div>'+
+    '<div><div class="n">'+tot.dispo+'</div><div class="small"><span class="cl c-dispo">'+esc(t("t.dispo"))+'</span></div></div>'+
+    '<div><div class="n">'+tot.tt+'</div><div class="small"><span class="cl c-tt">'+esc(t("t.tt"))+'</span></div></div>'+
+    '<div><div class="n">'+tot.prep+'</div><div class="small"><span class="cl c-prep">'+esc(t("t.prep"))+'</span></div></div>'+
+    '<div><div class="n">'+tot.form+'</div><div class="small"><span class="cl c-form">'+esc(t("t.form"))+'</span></div></div>'+
+    '<div><div class="n">'+tot.desc+'</div><div class="small"><span class="cl c-desc">'+esc(t("t.desc"))+'</span></div></div>'+
+    '<div><div class="n">'+tot.rap+'</div><div class="small"><span class="cl c-rap">'+esc(t("t.rap"))+'</span></div></div>'+
+    '<div><div class="n">'+tot.ex+'</div><div class="small"><span class="cl c-ex">'+esc(t("t.ex"))+'</span></div></div>'+
+    '<div><div class="n">'+tot.garde+'</div><div class="small"><span class="cl c-garde">'+esc(t("t.rapp"))+'</span></div></div>'+
+    '<div><div class="n">'+num(tot.sport)+' '+t("u.h")+'</div><div class="small"><span class="cl c-sport">'+esc(t("sp.tag"))+'</span></div></div></div>';
   var bk=Object.keys(by); if(bk.length) h+='<div class="small" style="margin-top:10px;text-align:center">'+esc(t("a.prepby",bk.map(function(n){return n+" "+by[n]}).join(", ")))+'</div>';
-  h+='<table class="act"><thead><tr><th>'+esc(t("a.month"))+'</th>'+F.map(function(f){return '<th>'+esc(f[1])+'</th>'}).join("")+'</tr></thead><tbody>'+rows+
-    '<tr class="tot"><td>'+esc(t("a.total"))+'</td>'+F.map(function(f){return '<td>'+num(tot[f[0]])+'</td>'}).join("")+'</tr></tbody></table>';
+  h+='<table class="act"><thead><tr><th>'+esc(t("a.month"))+'</th>'+F.map(function(f){return '<th class="c-'+f[0]+'"><span class="cl">'+esc(f[1])+'</span></th>'}).join("")+'</tr></thead><tbody>'+rows+
+    '<tr class="tot"><td>'+esc(t("a.total"))+'</td>'+F.map(function(f){return '<td class="c-'+f[0]+'">'+num(tot[f[0]])+'</td>'}).join("")+'</tr></tbody></table>';
   h+='<div class="note">'+esc(t("a.note"))+'</div>';
   $("cAct").innerHTML=h;
 }
