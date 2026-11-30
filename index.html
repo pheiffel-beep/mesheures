@@ -25,6 +25,7 @@
   --c-z:#2c7363;      --c-z-bg:#d6efe8;       /* vert d'eau */
   --c-form:#4f5f17;   --c-form-bg:#dfe6bf;    /* vert olive */
   --c-desc:#7d7d86;   --c-desc-bg:#f1f1f3;    /* gris très clair */
+  --c-tt:#0b6478;     --c-tt-bg:#c8ecf3;      /* bleu-vert clair (télétravail) */
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -101,7 +102,7 @@ textarea{width:100%;min-height:140px;font:16px/1.4 ui-monospace,Menlo,monospace;
 .info{background:var(--c-fer-bg);color:var(--c-fer);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:10px}
 
 /* boutons de type */
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .ty{background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:600;font-size:13px;padding:10px 2px}
 .ty.on{background:var(--kb);border-color:var(--kb);color:var(--k)}
 .ty.dispo.on,.ty.ops.on,.ty.z.on{border-color:var(--k)}
@@ -194,6 +195,11 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
 .ty.prep.on{border-color:var(--k)}
 .k-mix{--kd:var(--c-dispo-bg);--kdk:var(--c-dispo)}
 .k-mixf{--kd:var(--c-form-bg);--kdk:var(--c-form)}
+/* v0.29 : télétravail */
+.k-tt{--k:var(--c-tt);--kb:var(--c-tt-bg)}
+.ty.tt.on{border-color:var(--k)}
+.tag.tw{background:var(--c-tt-bg);color:var(--c-tt)}
+.k-mixt{--kd:var(--c-tt-bg);--kdk:var(--c-tt)}
 .tag.sp{background:#fff;color:#000;border:1px solid #2b2230}
 .legend .sp{background:#fff;color:#000;border:1px solid #2b2230}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -227,6 +233,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
     <div class="lockbar hidden" id="lockBar"><span id="lockTxt"></span><button class="btn alt" id="lockBtn"></button></div>
     <div class="types" id="types">
       <button data-type="dispo" class="ty dispo k-dispo" data-i18n="ty.dispo"></button>
+      <button data-type="tt" class="ty tt k-tt" data-i18n="ty.tt"></button>
       <button data-type="prep" class="ty prep k-prep" data-i18n="ty.prep"></button>
       <button data-type="form" class="ty form k-form" data-i18n="ty.form"></button>
       <button data-type="ops" class="ty ops k-ops" data-i18n="ty.ops"></button>
@@ -294,7 +301,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
       <div class="small" style="margin-top:6px" id="mNote"></div>
     </div>
     <div class="legend">
-      <span class="k-dispo" data-i18n="ty.dispo"></span><span class="k-ops" data-i18n="ty.ops"></span><span class="k-form" data-i18n="ty.form"></span><span class="k-conge" data-i18n="ty.conge"></span><span class="k-z" data-i18n="lg.z"></span><span class="k-ex" data-i18n="lg.ex"></span><span class="k-desc" data-i18n="ty.desc"></span><span class="k-sam" data-i18n="lg.sam"></span><span class="k-dim" data-i18n="lg.dim"></span><span class="diag k-fw k-ops" data-i18n="lg.fw"></span><span class="diag k-wsam k-ops" data-i18n="lg.wsam"></span><span class="diag k-mix k-ops" data-i18n="lg.mix"></span><span class="sp" data-i18n="sp.tag"></span>
+      <span class="k-dispo" data-i18n="ty.dispo"></span><span class="k-tt" data-i18n="ty.tt"></span><span class="k-ops" data-i18n="ty.ops"></span><span class="k-form" data-i18n="ty.form"></span><span class="k-conge" data-i18n="ty.conge"></span><span class="k-z" data-i18n="lg.z"></span><span class="k-ex" data-i18n="lg.ex"></span><span class="k-desc" data-i18n="ty.desc"></span><span class="k-sam" data-i18n="lg.sam"></span><span class="k-dim" data-i18n="lg.dim"></span><span class="diag k-fw k-ops" data-i18n="lg.fw"></span><span class="diag k-wsam k-ops" data-i18n="lg.wsam"></span><span class="diag k-mix k-ops" data-i18n="lg.mix"></span><span class="sp" data-i18n="sp.tag"></span>
     </div>
     <div class="card days" id="mDays"></div>
     <button class="btn alt" id="mLock" style="width:100%;margin-bottom:12px" data-i18n="m.lockall"></button>
@@ -303,6 +310,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
       <div class="totals" style="margin-top:10px">
         <div><div class="n" id="tOps">0</div><div class="small" data-i18n="t.ops"></div></div>
         <div><div class="n" id="tDispo">0</div><div class="small" data-i18n="t.dispo"></div></div>
+        <div><div class="n" id="tTT">0</div><div class="small" data-i18n="t.tt"></div></div>
         <div><div class="n" id="tPrep">0</div><div class="small" data-i18n="t.prep"></div></div>
         <div><div class="n" id="tForm">0</div><div class="small" data-i18n="t.form"></div></div>
         <div><div class="n" id="tDesc">0</div><div class="small" data-i18n="t.desc"></div></div>
@@ -434,6 +442,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
     <div class="tptitle" data-i18n="tk.title"></div>
     <div style="display:grid;gap:8px;margin:14px 0">
       <button class="ty dispo k-dispo on" data-pick="dispo" data-i18n="ty.dispo"></button>
+      <button class="ty tt k-tt on" data-pick="tt" data-i18n="ty.tt"></button>
       <button class="ty prep k-prep on" data-pick="prep" data-i18n="ty.prep"></button>
       <button class="ty form k-form on" data-pick="form" data-i18n="ty.form"></button>
       <button class="ty ops k-ops on" data-pick="ops" data-i18n="ty.ops"></button>
@@ -469,7 +478,7 @@ fr:{
 "a.begin":"Début","a.end":"Fin","a.del":"Supprimer",
 "tp.begin":"Heure de début","tp.end":"Heure de fin","tp.ok":"OK","tp.cancel":"Annuler","tp.clear":"Effacer",
 "bk.now":"Sauvegarder",
-"ty.dispo":"Dispo gradé","ty.ops":"Opération","ty.conge":"Congé","ty.z":"Z (repos)","ty.ex":"EX (exempt)",
+"ty.dispo":"Dispo gradé","ty.tt":"Télétravail","y.tt":"TT","t.tt":"Télétravail","tt.tt":function(x){return "Télétravail : "+x},"ty.ops":"Opération","ty.conge":"Congé","ty.z":"Z (repos)","ty.ex":"EX (exempt)",
 "d.counted":"Compté ce jour","d.norm":"Norme du jour","d.start":"Début","d.end":"Fin",
 "d.prest":"Prestations","d.addS":"+ Service","d.addR":"+ Rappel",
 "d.night":"Une fin plus tôt que le début compte comme le lendemain (service de nuit).",
@@ -492,7 +501,7 @@ fr:{
 "r.bktxt":"Tes données restent uniquement sur ce téléphone. Enregistre régulièrement une sauvegarde : un fichier que tu ranges dans Fichiers (iCloud Drive), ton Drive ou que tu t'envoies par mail.",
 "r.bkfile":"Enregistrer une sauvegarde","r.bkopen":"Restaurer depuis un fichier","r.bkother":"Autre méthode : copier / coller",
 "r.bkcopy":"Copier la sauvegarde","r.bkpaste":"Colle ici une sauvegarde","r.bkload":"Restaurer cette sauvegarde",
-"r.version":"Version 0.28 · aucune donnée envoyée · rien d'autre que des horaires.",
+"r.version":"Version 0.29 · aucune donnée envoyée · rien d'autre que des horaires.",
 "nav.jour":"Jour","nav.mois":"Mois","nav.recap":"Récap","nav.reg":"Réglages",
 
 "s.s":"Service","s.r":"Rappel","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Congé","y.z":"Z","y.ex":"EX",
@@ -578,7 +587,7 @@ fr:{
 "tk.title":"Quel type de journée ?","pz.lab":"Pause repas","pz.win":"Horaire","pz.range":function(a,b){return a+" – "+b},"pz.cut":function(x){return x+" de pause déduite"},"pz.wait":function(x){return x+" de pause seront déduites à la fin"},"pz.nocov":function(a,b){return "Rien n'est déduit : ton service ne couvre pas "+a+" – "+b+"."},"pz.off":"Sans pause : rien n'est déduit.","pz.first":"Pause de midi : déduite seulement si ton service couvre ce créneau.","mi.fm":function(x){return "Mission à "+x+" : formation, puis opération"},"ty.desc":"Descendant","y.desc":"Descendant","t.desc":"Descendants","a.desc":"Desc.","ex.desc":"Descendant : norme de 0 h, rien n'est retiré des heures sup.","ds.title":"Service terminé après minuit","ds.ask":function(d){return "Mettre "+d+" en descendant ?"},"ds.yes":"Oui","ds.no":"Non","ds.done":function(d){return d+" : descendant"},"ty.form":"Formation","y.form":"Formation","t.form":"Formations","a.form":"Form.","fp.lab":"Pause","fp.dur":"Durée","fp.cut":function(x){return x+" de pause déduite"},"fp.wait":function(x){return x+" de pause seront déduites à la fin"},"fp.off":"Sans pause : rien n'est déduit.","fp.enc":"Formation : encode l'heure de début","r.dstart":"Heure de début","d.dstart":function(a,b){return "Dispo à partir de "+a+" (jusqu'à "+b+")"},"r.dset":function(a,b){return "Dispo gradé : "+a+" – "+b},
 "ty.prep":"Préparation","y.prep":"Prépa","t.prep":"Préparations","p.which":"Préparation :","p.none":"Ajoute tes préparations dans Réglages",
 "mi.btn":"Mission tombée à…","mi.title":"Heure de départ en mission",
-"mi.am":function(x){return "Mission à "+x+" : service continu, sans pause"},"mi.pm":function(x){return "Mission à "+x+" : dispo, puis opération"},
+"mi.am":function(x){return "Mission à "+x+" : service continu, sans pause"},"mi.pm":function(x,y){return "Mission à "+x+" : "+(y||"dispo")+", puis opération"},
 "ex.mix":function(a,b){return "Parti de "+a+" en opération à "+b+"."},
 "br.lab":"Interruption repas","br.cut":function(x){return x+" déduites"},"br.off":"Service continu : rien n'est déduit.",
 "lg.mix":"Dispo puis ops","y.mix":"Ops",
@@ -608,7 +617,7 @@ nl:{
 "a.begin":"Begin","a.end":"Einde","a.del":"Verwijderen",
 "tp.begin":"Beginuur","tp.end":"Einduur","tp.ok":"OK","tp.cancel":"Annuleren","tp.clear":"Wissen",
 "bk.now":"Back-up",
-"ty.dispo":"Dispo gegradeerde","ty.ops":"Operatie","ty.conge":"Verlof","ty.z":"Z (rust)","ty.ex":"EX (vrijgesteld)",
+"ty.dispo":"Dispo gegradeerde","ty.tt":"Telewerk","y.tt":"TW","t.tt":"Telewerk","tt.tt":function(x){return "Telewerk: "+x},"ty.ops":"Operatie","ty.conge":"Verlof","ty.z":"Z (rust)","ty.ex":"EX (vrijgesteld)",
 "d.counted":"Geteld deze dag","d.norm":"Dagnorm","d.start":"Begin","d.end":"Einde",
 "d.prest":"Prestaties","d.addS":"+ Dienst","d.addR":"+ Oproep",
 "d.night":"Een einde vroeger dan het begin telt als de volgende dag (nachtdienst).",
@@ -631,7 +640,7 @@ nl:{
 "r.bktxt":"Je gegevens blijven enkel op deze telefoon. Maak regelmatig een back-up: een bestand dat je bewaart in Bestanden (iCloud Drive), in je Drive of dat je naar jezelf mailt.",
 "r.bkfile":"Back-up opslaan","r.bkopen":"Herstellen vanuit een bestand","r.bkother":"Andere methode: kopiëren / plakken",
 "r.bkcopy":"Back-up kopiëren","r.bkpaste":"Plak hier een back-up","r.bkload":"Deze back-up herstellen",
-"r.version":"Versie 0.28 · geen gegevens verstuurd · enkel uurroosters.",
+"r.version":"Versie 0.29 · geen gegevens verstuurd · enkel uurroosters.",
 "nav.jour":"Dag","nav.mois":"Maand","nav.recap":"Overzicht","nav.reg":"Instellingen",
 
 "s.s":"Dienst","s.r":"Oproep","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Verlof","y.z":"Z","y.ex":"EX",
@@ -717,7 +726,7 @@ nl:{
 "tk.title":"Welk soort dag?","pz.lab":"Maaltijdpauze","pz.win":"Tijdstip","pz.range":function(a,b){return a+" – "+b},"pz.cut":function(x){return x+" pauze afgetrokken"},"pz.wait":function(x){return x+" pauze wordt op het einde afgetrokken"},"pz.nocov":function(a,b){return "Niets afgetrokken: je dienst valt niet in "+a+" – "+b+"."},"pz.off":"Zonder pauze: er wordt niets afgetrokken.","pz.first":"Middagpauze: enkel afgetrokken als je dienst dit tijdslot dekt.","mi.fm":function(x){return "Opdracht om "+x+": opleiding, daarna operatie"},"ty.desc":"Na nacht","y.desc":"Na nacht","t.desc":"Na nacht","a.desc":"N.n.","ex.desc":"Na nacht: dagnorm 0 u, er wordt niets van de overuren afgetrokken.","ds.title":"Dienst beëindigd na middernacht","ds.ask":function(d){return d+" als « na nacht » noteren?"},"ds.yes":"Ja","ds.no":"Nee","ds.done":function(d){return d+": na nacht"},"ty.form":"Opleiding","y.form":"Opleiding","t.form":"Opleidingen","a.form":"Opl.","fp.lab":"Pauze","fp.dur":"Duur","fp.cut":function(x){return x+" pauze afgetrokken"},"fp.wait":function(x){return x+" pauze wordt op het einde afgetrokken"},"fp.off":"Zonder pauze: er wordt niets afgetrokken.","fp.enc":"Opleiding: voer het beginuur in","r.dstart":"Beginuur","d.dstart":function(a,b){return "Dispo vanaf "+a+" (tot "+b+")"},"r.dset":function(a,b){return "Dispo gegradeerde: "+a+" – "+b},
 "ty.prep":"Voorbereiding","y.prep":"Voorb.","t.prep":"Voorbereidingen","p.which":"Voorbereiding:","p.none":"Voeg je voorbereidingen toe in Instellingen",
 "mi.btn":"Opdracht binnen om…","mi.title":"Vertrekuur opdracht",
-"mi.am":function(x){return "Opdracht om "+x+": doorlopende dienst, zonder pauze"},"mi.pm":function(x){return "Opdracht om "+x+": dispo, daarna operatie"},
+"mi.am":function(x){return "Opdracht om "+x+": doorlopende dienst, zonder pauze"},"mi.pm":function(x,y){return "Opdracht om "+x+": "+(y||"dispo")+", daarna operatie"},
 "ex.mix":function(a,b){return "Van "+a+" naar operatie om "+b+"."},
 "br.lab":"Maaltijdonderbreking","br.cut":function(x){return x+" afgetrokken"},"br.off":"Doorlopende dienst: er wordt niets afgetrokken.",
 "lg.mix":"Dispo dan ops","y.mix":"Ops",
@@ -804,7 +813,7 @@ var JOURS,JC,MOIS,MC,PERN,TLAB,TYN;
 function setLang(){
   JOURS=L("jours");JC=L("jc");MOIS=L("mois");MC=L("mc");PERN=L("pern");
   TLAB={s:t("s.s"),r:t("s.r"),d:t("s.d")};
-  TYN={dispo:t("y.dispo"),prep:t("y.prep"),form:t("y.form"),desc:t("y.desc"),ops:t("y.ops"),conge:t("y.conge"),z:t("y.z"),ex:t("y.ex")};
+  TYN={dispo:t("y.dispo"),tt:t("y.tt"),prep:t("y.prep"),form:t("y.form"),desc:t("y.desc"),ops:t("y.ops"),conge:t("y.conge"),z:t("y.z"),ex:t("y.ex")};
   document.documentElement.lang=lang();
   document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.dataset.i18n)});
   document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
@@ -897,7 +906,7 @@ function segMin(s,live){
   return Math.max(0,d);
 }
 /* jour de type dispo gradé ou préparation (même calcul) */
-function dispoLike(ty){return ty==="dispo"||ty==="prep"}
+function dispoLike(ty){return ty==="dispo"||ty==="prep"||ty==="tt"}
 /* pause repas du jour : {on, m (minutes), a (début du créneau, ou null = pause libre)} */
 function pzDefault(ty){
   var S=data.settings;
@@ -966,11 +975,11 @@ function tracked(k){return k>=data.track.start}
 
 function kcls(d,x){
   var t=x.type;
-  var tc="k-"+(dispoLike(t)?"dispo":t==="form"?"form":"ops");
+  var tc="k-"+(t==="tt"?"tt":dispoLike(t)?"dispo":t==="form"?"form":"ops");
   if(workedFerie(d,x)) return "diag k-fw "+tc;
   if(!isWeekday(d)&&(!t||dispoLike(t)||t==="ops"||t==="form")&&(t||x.segs.some(function(s){return s.a&&s.b})))
     return "diag "+(d.getDay()===6&&!ferie(d)?"k-wsam":"k-wdim")+" "+tc;
-  if(x.mix&&t==="ops") return "diag "+(x.from==="form"?"k-mixf":"k-mix")+" k-ops";
+  if(x.mix&&t==="ops") return "diag "+(x.from==="form"?"k-mixf":x.from==="tt"?"k-mixt":"k-mix")+" k-ops";
   if(t) return "k-"+t;
   if(ferie(d)) return "k-fer";
   if(d.getDay()===6) return "k-sam";
@@ -981,11 +990,12 @@ function kcls(d,x){
 /* ---------- mois ---------- */
 function monthStats(y,m){
   var n=new Date(y,m+1,0).getDate(), obj=0, done=0, objToDate=0, doneToDate=0, fullDone=0, fullObj=0;
-  var c={ops:0,dispo:0,prep:0,form:0,desc:0,prepBy:{},mix:0,sport:0,rap:0,conge:0,z:0,ex:0,fw:0,garde:0};
+  var c={ops:0,dispo:0,tt:0,prep:0,form:0,desc:0,prepBy:{},mix:0,sport:0,rap:0,conge:0,z:0,ex:0,fw:0,garde:0};
   for(var i=1;i<=n;i++){
     var d=new Date(y,m,i), k=key(d), x=day(k);
     if(x.type==="ops") c.ops++;
     if(x.type==="dispo") c.dispo++;
+    if(x.type==="tt") c.tt++;
     if(x.type==="form") c.form++;
     if(x.type==="desc") c.desc++;
     if(x.type==="prep"){ c.prep++; var pl=x.prep||t("ty.prep"); c.prepBy[pl]=(c.prepBy[pl]||0)+1; }
@@ -1100,7 +1110,7 @@ function renderJour(keepSegs){
     if(x.type==="conge") ex=isHalf(x)?t("ex.congeh"):t("ex.conge1");
     if(x.type==="ex") ex=t("ex.ex",fmt(NORM()));
   }
-  if(x.mix&&x.mt) ex=t("ex.mix",(x.from==="prep"?prepLab(x):x.from==="form"?t("y.form"):t("y.dispo")).toLowerCase(),x.mt)+(ex?" "+ex:"");
+  if(x.mix&&x.mt) ex=t("ex.mix",(x.from==="prep"?prepLab(x):x.from==="form"?t("y.form"):x.from==="tt"?t("ty.tt"):t("y.dispo")).toLowerCase(),x.mt)+(ex?" "+ex:"");
   if(x.type==="desc") ex=t("ex.desc");
   if(!tracked(k)) ex=t("ex.untracked");
   $("dExplain").textContent=ex;
@@ -1122,7 +1132,7 @@ function renderJour(keepSegs){
   x.segs.forEach(function(s,i){
     var row=document.createElement("div"); row.className="seg";
     var sub=(s.t==="r"&&padR?'<br><span class="pz">+'+(2*padR)+' min</span>':'');
-    row.innerHTML='<span class="tag '+(s.t==="r"?"r":s.t==="d"?"d":(s.k==="form"||x.type==="form"?"fo":x.type==="ops"?"o":""))+'">'+((s.k==="form"||s.t==="s"&&x.type==="form")?esc(t("y.form")):s.t==="s"&&x.type==="ops"?"Ops":s.t==="d"&&(x.type==="prep"||x.from==="prep")?esc(t("y.prep")):TLAB[s.t])+sub+'</span>'+
+    row.innerHTML='<span class="tag '+(s.t==="r"?"r":s.t==="d"?((x.type==="tt"||x.from==="tt")?"tw":"d"):(s.k==="form"||x.type==="form"?"fo":x.type==="ops"?"o":""))+'">'+((s.k==="form"||s.t==="s"&&x.type==="form")?esc(t("y.form")):s.t==="s"&&x.type==="ops"?"Ops":s.t==="d"&&(x.type==="prep"||x.from==="prep")?esc(t("y.prep")):s.t==="d"&&(x.type==="tt"||x.from==="tt")?esc(t("y.tt")):TLAB[s.t])+sub+'</span>'+
       '<button class="tbtn" data-i="'+i+'" data-f="a" aria-label="'+esc(t("a.begin"))+'">'+(s.a||"--:--")+'</button>'+
       '<span class="small">→</span>'+
       '<button class="tbtn" data-i="'+i+'" data-f="b" aria-label="'+esc(t("a.end"))+'">'+(s.b||"--:--")+'</button>'+
@@ -1180,12 +1190,12 @@ function renderMois(){
     var row=document.createElement("div"); row.className="d "+kcls(d,x); row.dataset.k=k;
     var lab=x.type?(TYN[x.type]+(isHalf(x)?" ½":"")):(f||"");
     if(x.type==="prep") lab=prepLab(x);
-    if(x.mix&&x.type==="ops") lab=(x.from==="prep"?prepLab(x):x.from==="form"?TYN.form:TYN.dispo)+" → "+TYN.ops;
+    if(x.mix&&x.type==="ops") lab=(x.from==="prep"?prepLab(x):x.from==="form"?TYN.form:x.from==="tt"?TYN.tt:TYN.dispo)+" → "+TYN.ops;
     if(x.type&&f) lab+=" · "+f;
     row.innerHTML='<span class="dn '+(isWeekday(d)?"":"we")+'">'+JC[d.getDay()]+" "+i+'</span>'+(lab?'<span class="small">'+esc(lab)+'</span>':'')+tags+'<span class="dh '+(c?"":"small")+'">'+(c?fmt(c):"—")+'</span>';
     box.appendChild(row);
   }
-  $("tOps").textContent=st.c.ops; $("tEx").textContent=st.c.ex; $("tRapp").textContent=st.c.garde; $("tDispo").textContent=st.c.dispo; $("tPrep").textContent=st.c.prep; $("tForm").textContent=st.c.form; $("tDesc").textContent=st.c.desc; $("tRap").textContent=st.c.rap;
+  $("tOps").textContent=st.c.ops; $("tEx").textContent=st.c.ex; $("tRapp").textContent=st.c.garde; $("tDispo").textContent=st.c.dispo; $("tTT").textContent=st.c.tt; $("tPrep").textContent=st.c.prep; $("tForm").textContent=st.c.form; $("tDesc").textContent=st.c.desc; $("tRap").textContent=st.c.rap;
   var o=[];
   if(st.c.conge) o.push(t("m.conge",num(st.c.conge)));
   if(st.c.z) o.push(t("m.z",num(st.c.z)));
@@ -1275,8 +1285,8 @@ function renderRecap(){
 }
 
 function renderAct(Y){
-  var F=[["ops","Ops"],["dispo","Dispo"],["prep",t("a.prep")],["form",t("a.form")],["desc",t("a.desc")],["rap",t("a.rap")],["ex","EX"],["garde","R"],["sport",t("a.sport")]];
-  var tot={ops:0,dispo:0,prep:0,form:0,desc:0,rap:0,ex:0,garde:0,sport:0}, by={}, rows="";
+  var F=[["ops","Ops"],["dispo","Dispo"],["tt",t("y.tt")],["prep",t("a.prep")],["form",t("a.form")],["desc",t("a.desc")],["rap",t("a.rap")],["ex","EX"],["garde","R"],["sport",t("a.sport")]];
+  var tot={ops:0,dispo:0,tt:0,prep:0,form:0,desc:0,rap:0,ex:0,garde:0,sport:0}, by={}, rows="";
   for(var m=0;m<12;m++){
     var c=monthStats(Y,m).c;
     Object.keys(c.prepBy).forEach(function(n){by[n]=(by[n]||0)+c.prepBy[n]});
@@ -1286,6 +1296,7 @@ function renderAct(Y){
   h+='<div class="totals" style="margin-top:12px">'+
     '<div><div class="n">'+tot.ops+'</div><div class="small">'+esc(t("t.ops"))+'</div></div>'+
     '<div><div class="n">'+tot.dispo+'</div><div class="small">'+esc(t("t.dispo"))+'</div></div>'+
+    '<div><div class="n">'+tot.tt+'</div><div class="small">'+esc(t("t.tt"))+'</div></div>'+
     '<div><div class="n">'+tot.prep+'</div><div class="small">'+esc(t("t.prep"))+'</div></div>'+
     '<div><div class="n">'+tot.form+'</div><div class="small">'+esc(t("t.form"))+'</div></div>'+
     '<div><div class="n">'+tot.desc+'</div><div class="small">'+esc(t("t.desc"))+'</div></div>'+
@@ -1518,7 +1529,7 @@ function setType(x,ty){
   if(wasD) x.segs=x.segs.filter(function(s){return s.t!=="d"});
   x.type=ty; x.half=false; if(!dispoLike(ty)&&ty!=="ops"&&ty!=="form") x.rest=false;
   if(ty==="prep"&&!x.prep) x.prep=S.preps[0]||"";
-  if(dispoLike(ty)){ x.segs=x.segs.filter(function(s){return s.a}); x.segs.unshift({t:"d",a:S.dispoA,b:S.dispoB,p:S.dispoP}); x.pz=pzDefault(ty); toast(t("tt.dispo",fmt(segMin(x.segs[0])-pzCut(x,1e9,false)))); }
+  if(dispoLike(ty)){ x.segs=x.segs.filter(function(s){return s.a}); x.segs.unshift({t:"d",a:S.dispoA,b:S.dispoB,p:S.dispoP}); x.pz=pzDefault(ty); toast(t(ty==="tt"?"tt.tt":"tt.dispo",fmt(segMin(x.segs[0])-pzCut(x,1e9,false)))); }
   x.pz=pzDefault(ty); delete x.fp;
   if((ty==="ops"||ty==="form") && !x.segs.some(function(s){return s.t==="s"})){ x.segs.push({t:"s",a:"",b:""}); toast(t(ty==="form"?"fp.enc":"t.enc")); }
   save(); render();
@@ -1595,7 +1606,7 @@ $("bMiss").onclick=function(){
         /* l'après-midi : dispo jusqu'à la mission, puis opération ; pause de midi par défaut */
         x.segs.unshift({t:"d",a:a0,b:m,p:0},{t:"s",a:m,b:""});
         x.pz={on:true,m:30,a:"12:00"};
-        toast(t("mi.pm",m),2600);
+        toast(t("mi.pm",m,from==="tt"?t("ty.tt").toLowerCase():null),2600);
       }
     }
     delete x.brk; delete x.fp;
