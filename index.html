@@ -194,14 +194,13 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
 .tp{position:fixed;inset:0;background:rgba(43,34,48,.45);display:flex;align-items:center;justify-content:center;z-index:30}
 .tpbox{background:var(--card);border-radius:18px;padding:18px;width:min(330px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .tptitle{font-weight:700;text-align:center}
-.tprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0}
-.tprow{position:relative;margin:12px 0}
-.tprow b{font-size:30px;position:relative;z-index:1}
-.wband{position:absolute;left:0;right:0;top:88px;height:44px;background:#efe6f2;border-radius:12px;pointer-events:none}
-.wcol{position:relative;z-index:1;height:220px;width:100px;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:88px 0;box-sizing:border-box;overscroll-behavior:contain;touch-action:pan-y}
+.tprow{display:flex;align-items:center;justify-content:center;gap:34px;position:relative;margin:10px 0 16px}
+.tprow b{display:none}
+.wband{position:absolute;left:0;right:0;top:132px;height:44px;background:#efe6f2;border-radius:14px;pointer-events:none}
+.wcol{position:relative;z-index:1;height:308px;width:84px;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:132px 0;box-sizing:border-box;overscroll-behavior:contain;touch-action:pan-y;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .wcol::-webkit-scrollbar{display:none}
-.wcol div{height:44px;line-height:44px;text-align:center;font-size:24px;color:#a99db3;scroll-snap-align:center;cursor:pointer}
-.wcol div.on{color:var(--text,#2b2230);font-size:30px;font-weight:700}
+.wcol div{height:44px;line-height:44px;text-align:center;font-size:30px;font-weight:500;color:var(--ink);opacity:0;scroll-snap-align:center;cursor:pointer;will-change:transform,opacity;font-variant-numeric:tabular-nums}
+.wcol div.on{font-weight:700}
 .btn.nm{display:block;width:auto;margin:-2px auto 10px;padding:6px 16px;font-size:13px;border-radius:999px}
 .tpbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpbtns button{padding:12px 4px}
@@ -524,7 +523,7 @@ fr:{
 "r.bktxt":"Tes données restent uniquement sur ce téléphone. Enregistre régulièrement une sauvegarde : un fichier que tu ranges dans Fichiers (iCloud Drive), ton Drive ou que tu t'envoies par mail.",
 "r.bkfile":"Enregistrer une sauvegarde","r.bkopen":"Restaurer depuis un fichier","r.bkother":"Autre méthode : copier / coller",
 "r.bkcopy":"Copier la sauvegarde","r.bkpaste":"Colle ici une sauvegarde","r.bkload":"Restaurer cette sauvegarde",
-"r.version":"Version 0.34 · aucune donnée envoyée · rien d'autre que des horaires.",
+"r.version":"Version 0.35 · aucune donnée envoyée · rien d'autre que des horaires.",
 "nav.jour":"Jour","nav.mois":"Mois","nav.recap":"Récap","nav.reg":"Réglages",
 
 "s.s":"Service","s.r":"Rappel","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Congé","y.z":"Z","y.ex":"EX",
@@ -663,7 +662,7 @@ nl:{
 "r.bktxt":"Je gegevens blijven enkel op deze telefoon. Maak regelmatig een back-up: een bestand dat je bewaart in Bestanden (iCloud Drive), in je Drive of dat je naar jezelf mailt.",
 "r.bkfile":"Back-up opslaan","r.bkopen":"Herstellen vanuit een bestand","r.bkother":"Andere methode: kopiëren / plakken",
 "r.bkcopy":"Back-up kopiëren","r.bkpaste":"Plak hier een back-up","r.bkload":"Deze back-up herstellen",
-"r.version":"Versie 0.34 · geen gegevens verstuurd · enkel uurroosters.",
+"r.version":"Versie 0.35 · geen gegevens verstuurd · enkel uurroosters.",
 "nav.jour":"Dag","nav.mois":"Maand","nav.recap":"Overzicht","nav.reg":"Instellingen",
 
 "s.s":"Dienst","s.r":"Oproep","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Verlof","y.z":"Z","y.ex":"EX",
@@ -1497,7 +1496,17 @@ $("bEnd").onclick=function(){
 $("addS").onclick=function(){if(blocked(key(cur)))return;day(key(cur),true).segs.push({t:"s",a:"",b:""});save();render()};
 $("addR").onclick=function(){if(blocked(key(cur)))return;day(key(cur),true).segs.push({t:"r",a:"",b:""});save();render()};
 var tpCb=null;
-function wMark(c){ var i=Math.round(c.scrollTop/44), k=c.children; for(var j=0;j<k.length;j++) k[j].classList.toggle("on",j===i); }
+function wMark(c){
+  var p=c.scrollTop/44, i=Math.round(p), k=c.children;
+  for(var j=0;j<k.length;j++){
+    var el=k[j], d=p-j, a=Math.abs(d);
+    el.classList.toggle("on",j===i);
+    if(a>3.6){ if(el._v){el.style.opacity=0; el._v=0} continue; }
+    el._v=1;
+    el.style.opacity=Math.max(0,1-a*0.27).toFixed(2);
+    el.style.transform="perspective(320px) rotateX("+Math.max(-70,Math.min(70,d*27)).toFixed(1)+"deg) scale("+(1-Math.min(a,3)*0.05).toFixed(3)+")";
+  }
+}
 function wGet(c){ var i=Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollTop/44))); return pad(i); }
 function wInit(c,n){
   if(c.children.length) return;
