@@ -29,7 +29,10 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{overflow-x:hidden;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+/* v0.32 : cadre fixe — seule la zone #sc défile, la barre du bas fait partie de la mise en page (évite qu'iOS l'affiche au milieu de l'écran) */
+html,body{height:100%;overflow:hidden}
+body{position:fixed;inset:0;display:flex;flex-direction:column}
+#sc{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:env(safe-area-inset-top) 0 12px}
 header{padding:16px 18px 6px}
 h1{font-size:22px;margin:0}
 .sub{color:var(--muted);font-size:14px}
@@ -82,7 +85,7 @@ select{font:inherit;font-size:16px;height:46px;border:1px solid var(--line);bord
 .sw.on{background:var(--accent)} .sw.on::after{left:23px}
 .bar{height:10px;border-radius:999px;background:#ece4ee;overflow:hidden;margin-top:8px}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:999px}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav{flex:0 0 auto;position:relative;z-index:5;background:#fffdf9;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;background:transparent;color:var(--muted);padding:8px 0;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--accent);font-weight:700}
@@ -227,6 +230,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
 </style>
 </head>
 <body>
+<div id="sc">
 <header>
   <div class="brand">
     <img class="logo" src="icons/icon-192.png" alt="" width="44" height="44">
@@ -439,6 +443,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
     <div class="card small" data-i18n="r.version"></div>
   </section>
 </main>
+</div>
 
 <nav>
   <button data-v="jour" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="nav.jour"></span></button>
@@ -517,7 +522,7 @@ fr:{
 "r.bktxt":"Tes données restent uniquement sur ce téléphone. Enregistre régulièrement une sauvegarde : un fichier que tu ranges dans Fichiers (iCloud Drive), ton Drive ou que tu t'envoies par mail.",
 "r.bkfile":"Enregistrer une sauvegarde","r.bkopen":"Restaurer depuis un fichier","r.bkother":"Autre méthode : copier / coller",
 "r.bkcopy":"Copier la sauvegarde","r.bkpaste":"Colle ici une sauvegarde","r.bkload":"Restaurer cette sauvegarde",
-"r.version":"Version 0.31 · aucune donnée envoyée · rien d'autre que des horaires.",
+"r.version":"Version 0.32 · aucune donnée envoyée · rien d'autre que des horaires.",
 "nav.jour":"Jour","nav.mois":"Mois","nav.recap":"Récap","nav.reg":"Réglages",
 
 "s.s":"Service","s.r":"Rappel","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Congé","y.z":"Z","y.ex":"EX",
@@ -656,7 +661,7 @@ nl:{
 "r.bktxt":"Je gegevens blijven enkel op deze telefoon. Maak regelmatig een back-up: een bestand dat je bewaart in Bestanden (iCloud Drive), in je Drive of dat je naar jezelf mailt.",
 "r.bkfile":"Back-up opslaan","r.bkopen":"Herstellen vanuit een bestand","r.bkother":"Andere methode: kopiëren / plakken",
 "r.bkcopy":"Back-up kopiëren","r.bkpaste":"Plak hier een back-up","r.bkload":"Deze back-up herstellen",
-"r.version":"Versie 0.31 · geen gegevens verstuurd · enkel uurroosters.",
+"r.version":"Versie 0.32 · geen gegevens verstuurd · enkel uurroosters.",
 "nav.jour":"Dag","nav.mois":"Maand","nav.recap":"Overzicht","nav.reg":"Instellingen",
 
 "s.s":"Dienst","s.r":"Oproep","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Verlof","y.z":"Z","y.ex":"EX",
@@ -1445,7 +1450,7 @@ function render(keepSegs){
 function switchLang(l){ data.settings.lang=l; save(); render(); }
 $("langBtn").onclick=function(){ switchLang(lang()==="fr"?"nl":"fr"); };
 $("sLang").onchange=function(){ switchLang(this.value==="nl"?"nl":"fr"); };
-document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){view=b.dataset.v;editCredits=false;render();window.scrollTo(0,0)}});
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){view=b.dataset.v;editCredits=false;render();$("sc").scrollTop=0}});
 $("dPrev").onclick=function(){cur.setDate(cur.getDate()-1);render()};
 $("dNext").onclick=function(){cur.setDate(cur.getDate()+1);render()};
 $("mPrev").onclick=function(){mCur.setMonth(mCur.getMonth()-1);render()};
@@ -1656,7 +1661,7 @@ $("mLock").onclick=function(){
   for(var i=1;i<=n;i++){ var k=key(new Date(y,m,i)), x=data.days[k]; if(x&&k<tk&&hasContent(x)&&!x.lock){x.lock=true;c++} }
   save(); render(); toast(c?t("n.figes",c):t("n.nofig"));
 };
-$("mDays").addEventListener("click",function(e){var r=e.target.closest(".d");if(!r)return;cur=parseKey(r.dataset.k);view="jour";render();window.scrollTo(0,0)});
+$("mDays").addEventListener("click",function(e){var r=e.target.closest(".d");if(!r)return;cur=parseKey(r.dataset.k);view="jour";render();$("sc").scrollTop=0});
 
 /* récap : congés */
 $("cConge").addEventListener("click",function(e){

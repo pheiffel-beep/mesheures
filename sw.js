@@ -3,7 +3,7 @@
 // (et on la garde pour la prochaine fois) ; sans réseau, on ouvre la copie gardée.
 // Les données (heures encodées) ne passent jamais par ici : elles restent dans le téléphone.
 
-const CACHE = 'heureka-v1';
+const CACHE = 'heureka-v2';
 const FICHIERS = [
   './',
   './index.html',
