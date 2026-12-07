@@ -194,14 +194,14 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
 .tp{position:fixed;inset:0;background:rgba(43,34,48,.45);display:flex;align-items:center;justify-content:center;z-index:30}
 .tpbox{background:var(--card);border-radius:18px;padding:18px;width:min(330px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .tptitle{font-weight:700;text-align:center}
-.tpbox input.tpin{display:block;width:100%;height:auto;border:0;text-align:center;font-family:inherit;font-size:44px;font-weight:700;line-height:1.2;background:#efe6f2;border-radius:14px;padding:6px 0;margin:14px 0 10px;color:var(--ink);-webkit-appearance:none;outline:none}
-.tpbox input.tpin:focus{box-shadow:0 0 0 2px var(--accent)}
-.tpst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-.tpq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
-.tpst button,.tpq button{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;min-width:0;white-space:nowrap}
-.tpq button:first-child{font-size:12px}
-.tpst button{font-weight:600;color:var(--accent)}
-.tpq button.on{background:#efe6f2;border-color:var(--accent);color:var(--accent);font-weight:700}
+.tprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0}
+.tprow{position:relative;margin:12px 0}
+.tprow b{font-size:30px;position:relative;z-index:1}
+.wband{position:absolute;left:0;right:0;top:88px;height:44px;background:#efe6f2;border-radius:12px;pointer-events:none}
+.wcol{position:relative;z-index:1;height:220px;width:100px;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:88px 0;box-sizing:border-box;overscroll-behavior:contain;touch-action:pan-y}
+.wcol::-webkit-scrollbar{display:none}
+.wcol div{height:44px;line-height:44px;text-align:center;font-size:24px;color:#a99db3;scroll-snap-align:center;cursor:pointer}
+.wcol div.on{color:var(--text,#2b2230);font-size:30px;font-weight:700}
 .btn.nm{display:block;width:auto;margin:-2px auto 10px;padding:6px 16px;font-size:13px;border-radius:999px}
 .tpbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpbtns button{padding:12px 4px}
@@ -476,9 +476,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
 <div class="tp hidden" id="tp">
   <div class="tpbox">
     <div class="tptitle" id="tpTitle"></div>
-    <input class="tpin" id="tpIn" type="text" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="hh:mm">
-    <div class="tpst" id="tpSt"><button data-st="-60">−1 h</button><button data-st="60">+1 h</button><button data-st="-5">−5 min</button><button data-st="5">+5 min</button></div>
-    <div class="tpq" id="tpQ"></div>
+    <div class="tprow"><div class="wband"></div><div class="wcol" id="tpH" aria-label="h"></div><b>:</b><div class="wcol" id="tpM" aria-label="min"></div></div>
     <div class="tpbtns"><button class="btn alt" id="tpClr" data-i18n="tp.clear"></button><button class="btn alt" id="tpNo" data-i18n="tp.cancel"></button><button class="btn" id="tpOk" data-i18n="tp.ok"></button></div>
   </div>
 </div>
@@ -501,7 +499,7 @@ fr:{
 "u.h":"h","u.d":"j",
 "a.dprev":"Jour précédent","a.dnext":"Jour suivant","a.mprev":"Mois précédent","a.mnext":"Mois suivant","a.yprev":"Année précédente","a.ynext":"Année suivante",
 "a.begin":"Début","a.end":"Fin","a.del":"Supprimer",
-"tp.now":"Maintenant","tp.begin":"Heure de début","tp.end":"Heure de fin","tp.ok":"OK","tp.cancel":"Annuler","tp.clear":"Effacer",
+"tp.begin":"Heure de début","tp.end":"Heure de fin","tp.ok":"OK","tp.cancel":"Annuler","tp.clear":"Effacer",
 "bk.now":"Sauvegarder",
 "ty.dispo":"Dispo gradé","ty.tt":"Télétravail","y.tt":"TT","t.tt":"Télétravail","tt.tt":function(x){return "Télétravail : "+x},"ty.ops":"Opération","ty.conge":"Congé","ty.z":"Z (repos)","ty.ex":"EX (exempt)",
 "d.counted":"Compté ce jour","d.norm":"Norme du jour","d.start":"Début","d.end":"Fin",
@@ -526,7 +524,7 @@ fr:{
 "r.bktxt":"Tes données restent uniquement sur ce téléphone. Enregistre régulièrement une sauvegarde : un fichier que tu ranges dans Fichiers (iCloud Drive), ton Drive ou que tu t'envoies par mail.",
 "r.bkfile":"Enregistrer une sauvegarde","r.bkopen":"Restaurer depuis un fichier","r.bkother":"Autre méthode : copier / coller",
 "r.bkcopy":"Copier la sauvegarde","r.bkpaste":"Colle ici une sauvegarde","r.bkload":"Restaurer cette sauvegarde",
-"r.version":"Version 0.33 · aucune donnée envoyée · rien d'autre que des horaires.",
+"r.version":"Version 0.34 · aucune donnée envoyée · rien d'autre que des horaires.",
 "nav.jour":"Jour","nav.mois":"Mois","nav.recap":"Récap","nav.reg":"Réglages",
 
 "s.s":"Service","s.r":"Rappel","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Congé","y.z":"Z","y.ex":"EX",
@@ -640,7 +638,7 @@ nl:{
 "u.h":"u","u.d":"d",
 "a.dprev":"Vorige dag","a.dnext":"Volgende dag","a.mprev":"Vorige maand","a.mnext":"Volgende maand","a.yprev":"Vorig jaar","a.ynext":"Volgend jaar",
 "a.begin":"Begin","a.end":"Einde","a.del":"Verwijderen",
-"tp.now":"Nu","tp.begin":"Beginuur","tp.end":"Einduur","tp.ok":"OK","tp.cancel":"Annuleren","tp.clear":"Wissen",
+"tp.begin":"Beginuur","tp.end":"Einduur","tp.ok":"OK","tp.cancel":"Annuleren","tp.clear":"Wissen",
 "bk.now":"Back-up",
 "ty.dispo":"Dispo gegradeerde","ty.tt":"Telewerk","y.tt":"TW","t.tt":"Telewerk","tt.tt":function(x){return "Telewerk: "+x},"ty.ops":"Operatie","ty.conge":"Verlof","ty.z":"Z (rust)","ty.ex":"EX (vrijgesteld)",
 "d.counted":"Geteld deze dag","d.norm":"Dagnorm","d.start":"Begin","d.end":"Einde",
@@ -665,7 +663,7 @@ nl:{
 "r.bktxt":"Je gegevens blijven enkel op deze telefoon. Maak regelmatig een back-up: een bestand dat je bewaart in Bestanden (iCloud Drive), in je Drive of dat je naar jezelf mailt.",
 "r.bkfile":"Back-up opslaan","r.bkopen":"Herstellen vanuit een bestand","r.bkother":"Andere methode: kopiëren / plakken",
 "r.bkcopy":"Back-up kopiëren","r.bkpaste":"Plak hier een back-up","r.bkload":"Deze back-up herstellen",
-"r.version":"Versie 0.33 · geen gegevens verstuurd · enkel uurroosters.",
+"r.version":"Versie 0.34 · geen gegevens verstuurd · enkel uurroosters.",
 "nav.jour":"Dag","nav.mois":"Maand","nav.recap":"Overzicht","nav.reg":"Instellingen",
 
 "s.s":"Dienst","s.r":"Oproep","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Verlof","y.z":"Z","y.ex":"EX",
@@ -1499,39 +1497,25 @@ $("bEnd").onclick=function(){
 $("addS").onclick=function(){if(blocked(key(cur)))return;day(key(cur),true).segs.push({t:"s",a:"",b:""});save();render()};
 $("addR").onclick=function(){if(blocked(key(cur)))return;day(key(cur),true).segs.push({t:"r",a:"",b:""});save();render()};
 var tpCb=null;
-var tpMin=0, tpDirty=false;
-function tpFmt(m){m=((m%1440)+1440)%1440; return pad(Math.floor(m/60))+":"+pad(m%60)}
-function tpShow(){ $("tpIn").value=tpFmt(tpMin); tpDirty=false; tpMarks(); }
-function tpMarks(){ document.querySelectorAll("#tpQ button").forEach(function(b){b.classList.toggle("on",b.dataset.q===tpFmt(tpMin))}); }
-function tpParse(d){ d=d.replace(/\D/g,"").slice(0,4); var h,m;
-  if(d.length<=2){h=+d||0;m=0} else if(d.length===3){h=+d[0];m=+d.slice(1)} else {h=+d.slice(0,2);m=+d.slice(2)}
-  return Math.min(23,h)*60+Math.min(59,m); }
-function tpCommit(){ if(tpDirty){ tpMin=tpParse($("tpIn").value); tpShow(); } }
-function openTP(title,val,canClear,cb){
-  var v=(val||nowHM()).split(":"); tpMin=(+v[0])*60+(+v[1]);
-  var S=data.settings, q=[], seen={};
-  [nowHM(),S.dispoA,S.dispoB,"07:00","08:00","12:00","12:30","16:00"].forEach(function(h){ if(h&&!seen[h]&&q.length<8){seen[h]=1;q.push(h)} });
-  $("tpQ").innerHTML=q.map(function(h,i){return '<button data-q="'+h+'">'+(i===0?t("tp.now"):h)+'</button>'}).join("");
-  $("tpQ").firstChild.dataset.q=q[0];
-  $("tpTitle").textContent=title; $("tpClr").classList.toggle("hidden",!canClear);
-  tpCb=cb; tpShow(); $("tp").classList.remove("hidden");
+function wMark(c){ var i=Math.round(c.scrollTop/44), k=c.children; for(var j=0;j<k.length;j++) k[j].classList.toggle("on",j===i); }
+function wGet(c){ var i=Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollTop/44))); return pad(i); }
+function wInit(c,n){
+  if(c.children.length) return;
+  for(var i=0;i<n;i++){ var d=document.createElement("div"); d.textContent=pad(i); d.dataset.i=i; c.appendChild(d); }
+  var tk=0; c.addEventListener("scroll",function(){ if(tk) return; tk=requestAnimationFrame(function(){ tk=0; wMark(c) }) });
+  c.addEventListener("click",function(e){ var d=e.target.closest("[data-i]"); if(d) c.scrollTo({top:d.dataset.i*44,behavior:"smooth"}) });
 }
-$("tpIn").addEventListener("focus",function(){ var el=this; setTimeout(function(){el.select()},0) });
-$("tpIn").addEventListener("input",function(){ tpDirty=true; var d=this.value.replace(/\D/g,"").slice(0,4); this.value=d.length>2?d.slice(0,d.length-2)+":"+d.slice(-2):d; });
-$("tpIn").addEventListener("blur",tpCommit);
-$("tpIn").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); this.blur(); } });
-$("tpSt").addEventListener("click",function(e){
-  var b=e.target.closest("[data-st]"); if(!b) return; tpCommit();
-  var d=+b.dataset.st, m=tpMin;
-  if(d===60||d===-60) m+=d; else m=d>0?(Math.floor(m/5)+1)*5:(Math.ceil(m/5)-1)*5;
-  tpMin=((m%1440)+1440)%1440; tpShow();
-});
-$("tpQ").addEventListener("click",function(e){
-  var b=e.target.closest("[data-q]"); if(!b) return;
-  var v=b.dataset.q.split(":"); tpMin=(+v[0])*60+(+v[1]); tpShow();
-});
+function openTP(title,val,canClear,cb){
+  var hs=$("tpH"), ms=$("tpM"); wInit(hs,24); wInit(ms,60);
+  var v=(val||nowHM()).split(":");
+  $("tpTitle").textContent=title; $("tpClr").classList.toggle("hidden",!canClear);
+  tpCb=cb; $("tp").classList.remove("hidden");
+  hs.style.scrollSnapType=ms.style.scrollSnapType="none";
+  hs.scrollTop=(+v[0])*44; ms.scrollTop=(+v[1])*44; wMark(hs); wMark(ms);
+  setTimeout(function(){ hs.style.scrollSnapType=ms.style.scrollSnapType=""; },50);
+}
 function closeTP(v){ var cb=tpCb; tpCb=null; $("tp").classList.add("hidden"); if(cb) cb(v); }
-$("tpOk").onclick=function(){ tpCommit(); closeTP(tpFmt(tpMin)); };
+$("tpOk").onclick=function(){ closeTP(wGet($("tpH"))+":"+wGet($("tpM"))); };
 $("tpClr").onclick=function(){ closeTP(null); };
 $("tpNo").onclick=function(){ tpCb=null; $("tp").classList.add("hidden"); };
 $("segs").addEventListener("click",function(e){
