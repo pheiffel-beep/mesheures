@@ -94,6 +94,7 @@ textarea{width:100%;min-height:140px;font:16px/1.4 ui-monospace,Menlo,monospace;
 .toast.show{opacity:1}
 .hidden{display:none!important}
 .note{font-size:13px;color:var(--muted);margin-top:6px}
+.dhs{font-size:15px;font-weight:700;margin-top:8px}
 .live{font-size:13px;color:var(--pos);font-weight:600}
 #wiz{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(24px + env(safe-area-inset-bottom))}
 #wiz .wbox{max-width:480px;margin:0 auto}
@@ -270,6 +271,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:10p
         <div><div class="small" data-i18n="d.counted"></div><div class="big" id="dTotal">0</div></div>
         <div style="text-align:right"><div class="small" data-i18n="d.norm"></div><div class="mid" id="dNorm"></div></div>
       </div>
+      <div class="dhs hidden" id="dHs"></div>
       <div class="live hidden" id="dLive"></div>
       <div class="small" id="dExplain" style="margin-top:6px"></div>
       <div class="info hidden" id="dFw"></div>
@@ -501,14 +503,14 @@ fr:{
 "tp.begin":"Heure de début","tp.end":"Heure de fin","tp.ok":"OK","tp.cancel":"Annuler","tp.clear":"Effacer",
 "bk.now":"Sauvegarder",
 "ty.dispo":"Dispo gradé","ty.tt":"Télétravail","y.tt":"TT","t.tt":"Télétravail","tt.tt":function(x){return "Télétravail : "+x},"ty.ops":"Opération","ty.conge":"Congé","ty.z":"Z (repos)","ty.ex":"EX (exempt)",
-"d.counted":"Compté ce jour","d.norm":"Norme du jour","d.start":"Début","d.end":"Fin",
+"d.counted":"Compté ce jour","d.hs":"Heures sup ce jour","d.under":"Sous la norme ce jour","d.norm":"Norme du jour","d.start":"Début","d.end":"Fin",
 "d.prest":"Prestations","d.addS":"+ Service","d.addR":"+ Rappel",
 "d.night":"Une fin plus tôt que le début compte comme le lendemain (service de nuit).",
-"d.garde":"Rôle de garde (R)",
+"d.garde":"Contactable rappelable (CR)",
 "m.hs":"Heures sup à ce jour",
 "lg.z":"Z","lg.ex":"EX","lg.sam":"Samedi","lg.dim":"Dimanche / férié","lg.fw":"Férié travaillé","lg.wsam":"Samedi travaillé",
 "m.lockall":"Figer tous les jours passés du mois","m.totals":"Totaux du mois",
-"t.ops":"Opérations","t.dispo":"Dispo gradés","t.rap":"Rappels","t.ex":"Exemptions","t.rapp":"Rappelables (R)",
+"t.ops":"Opérations","t.dispo":"Dispo gradés","t.rap":"Rappels","t.ex":"Exemptions","t.rapp":"Contactables rappelables (CR)",
 "r.lang":"Langue / Taal","r.langlab":"Langue de l'app",
 "r.regime":"Régime horaire","r.week":"Heures par semaine",
 "r.dispo":"Horaire « Dispo gradé »","r.from":"Début","r.to":"Fin","r.pause":"Pause (min)",
@@ -523,7 +525,7 @@ fr:{
 "r.bktxt":"Tes données restent uniquement sur ce téléphone. Enregistre régulièrement une sauvegarde : un fichier que tu ranges dans Fichiers (iCloud Drive), ton Drive ou que tu t'envoies par mail.",
 "r.bkfile":"Enregistrer une sauvegarde","r.bkopen":"Restaurer depuis un fichier","r.bkother":"Autre méthode : copier / coller",
 "r.bkcopy":"Copier la sauvegarde","r.bkpaste":"Colle ici une sauvegarde","r.bkload":"Restaurer cette sauvegarde",
-"r.version":"Version 0.35 · aucune donnée envoyée · rien d'autre que des horaires.",
+"r.version":"Version 0.36 · aucune donnée envoyée · rien d'autre que des horaires.",
 "nav.jour":"Jour","nav.mois":"Mois","nav.recap":"Récap","nav.reg":"Réglages",
 
 "s.s":"Service","s.r":"Rappel","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Congé","y.z":"Z","y.ex":"EX",
@@ -640,14 +642,14 @@ nl:{
 "tp.begin":"Beginuur","tp.end":"Einduur","tp.ok":"OK","tp.cancel":"Annuleren","tp.clear":"Wissen",
 "bk.now":"Back-up",
 "ty.dispo":"Dispo gegradeerde","ty.tt":"Telewerk","y.tt":"TW","t.tt":"Telewerk","tt.tt":function(x){return "Telewerk: "+x},"ty.ops":"Operatie","ty.conge":"Verlof","ty.z":"Z (rust)","ty.ex":"EX (vrijgesteld)",
-"d.counted":"Geteld deze dag","d.norm":"Dagnorm","d.start":"Begin","d.end":"Einde",
+"d.counted":"Geteld deze dag","d.hs":"Overuren deze dag","d.under":"Onder de dagnorm","d.norm":"Dagnorm","d.start":"Begin","d.end":"Einde",
 "d.prest":"Prestaties","d.addS":"+ Dienst","d.addR":"+ Oproep",
 "d.night":"Een einde vroeger dan het begin telt als de volgende dag (nachtdienst).",
-"d.garde":"Wachtrol (R)",
+"d.garde":"Bereikbaar en oproepbaar (CR)",
 "m.hs":"Overuren tot vandaag",
 "lg.z":"Z","lg.ex":"EX","lg.sam":"Zaterdag","lg.dim":"Zondag / feestdag","lg.fw":"Gewerkte feestdag","lg.wsam":"Gewerkte zaterdag",
 "m.lockall":"Alle voorbije dagen van de maand vastzetten","m.totals":"Maandtotalen",
-"t.ops":"Operaties","t.dispo":"Dispo gegradeerden","t.rap":"Oproepen","t.ex":"Vrijstellingen","t.rapp":"Oproepbaar (R)",
+"t.ops":"Operaties","t.dispo":"Dispo gegradeerden","t.rap":"Oproepen","t.ex":"Vrijstellingen","t.rapp":"Bereikbaar en oproepbaar (CR)",
 "r.lang":"Langue / Taal","r.langlab":"Taal van de app",
 "r.regime":"Uurrooster","r.week":"Uren per week",
 "r.dispo":"Uurrooster « Dispo gegradeerde »","r.from":"Begin","r.to":"Einde","r.pause":"Pauze (min)",
@@ -662,7 +664,7 @@ nl:{
 "r.bktxt":"Je gegevens blijven enkel op deze telefoon. Maak regelmatig een back-up: een bestand dat je bewaart in Bestanden (iCloud Drive), in je Drive of dat je naar jezelf mailt.",
 "r.bkfile":"Back-up opslaan","r.bkopen":"Herstellen vanuit een bestand","r.bkother":"Andere methode: kopiëren / plakken",
 "r.bkcopy":"Back-up kopiëren","r.bkpaste":"Plak hier een back-up","r.bkload":"Deze back-up herstellen",
-"r.version":"Versie 0.35 · geen gegevens verstuurd · enkel uurroosters.",
+"r.version":"Versie 0.36 · geen gegevens verstuurd · enkel uurroosters.",
 "nav.jour":"Dag","nav.mois":"Maand","nav.recap":"Overzicht","nav.reg":"Instellingen",
 
 "s.s":"Dienst","s.r":"Oproep","s.d":"Dispo","y.ops":"Ops","y.dispo":"Dispo","y.conge":"Verlof","y.z":"Z","y.ex":"EX",
@@ -966,6 +968,12 @@ function pzCut(x,tot,live){
   return Math.min(pz.m,tot);
 }
 function worked(k,live){var x=day(k),lv=live&&k===key(today()),t=0; x.segs.forEach(function(s){t+=segMin(s,lv)}); return t-pzCut(x,t,lv);}
+/* heures sup du jour : compté − norme du jour (affiché seulement si des heures sont encodées) */
+function dayHs(k,x){
+  var dh=$("dHs"), dd=credit(k,true)-dayNorm(parseKey(k)), hasW=x.segs.some(function(s){return s.a})||!!x.sport;
+  if(hasW&&Math.round(dd)!==0){dh.className="dhs "+(dd>0?"pos":"neg");dh.textContent=t(dd>0?"d.hs":"d.under")+" : "+fmt(dd,true)}
+  else dh.className="dhs hidden";
+}
 function sportMin(x){return x.sport||0}
 function hasContent(x){return !!(x.type||x.sport||x.segs.some(function(s){return s.a}))}
 function prepLab(x){return t("y.prep")+(x.prep?" "+x.prep:"")}
@@ -1125,7 +1133,7 @@ function renderJour(keepSegs){
   $("halfRow").classList.toggle("hidden",!showHalf);
   $("halfLab").textContent=t("rest.lab");
   $("tHalf").classList.toggle("on",!!x.rest);
-  $("dTotal").textContent=fmt(credit(k,true));
+  $("dTotal").textContent=fmt(credit(k,true)); dayHs(k,x);
   var ex="";
   if(wd&&!f){
     if(x.type==="z") ex=t("ex.z",fmt(NORM()));
@@ -1206,7 +1214,7 @@ function renderMois(){
     var d=new Date(y,m,i), k=key(d), x=day(k), c=credit(k,true), f=ferie(d);
     var tags="";
     if(workedFerie(d,x)) tags+='<span class="tag plus">+1 '+t("u.d")+'</span>';
-    if(x.garde) tags+='<span class="tag g">R</span>';
+    if(x.garde) tags+='<span class="tag g">CR</span>';
     if(x.lock) tags+='<span class="lk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>';
     if(x.segs.some(function(s){return s.t==="r"&&s.a})) tags+='<span class="tag r">'+esc(t("m.rappel"))+'</span>';
     if(x.sport) tags+='<span class="tag sp">'+esc(t("sp.tag"))+'</span>';
@@ -1308,7 +1316,7 @@ function renderRecap(){
 }
 
 function renderAct(Y){
-  var F=[["ops","Ops"],["dispo","Dispo"],["tt",t("y.tt")],["prep",t("a.prep")],["form",t("a.form")],["desc",t("a.desc")],["rap",t("a.rap")],["ex","EX"],["garde","R"],["sport",t("a.sport")]];
+  var F=[["ops","Ops"],["dispo","Dispo"],["tt",t("y.tt")],["prep",t("a.prep")],["form",t("a.form")],["desc",t("a.desc")],["rap",t("a.rap")],["ex","EX"],["garde","CR"],["sport",t("a.sport")]];
   var tot={ops:0,dispo:0,tt:0,prep:0,form:0,desc:0,rap:0,ex:0,garde:0,sport:0}, by={}, rows="";
   for(var m=0;m<12;m++){
     var c=monthStats(Y,m).c;
@@ -1779,7 +1787,7 @@ function updateLive(){
   if(view!=="jour") return;
   var k=key(cur), x=day(k);
   if(!x.segs.some(function(s){return s.a&&!s.b})) return;
-  $("dTotal").textContent=fmt(credit(k,true));
+  $("dTotal").textContent=fmt(credit(k,true)); dayHs(k,x);
 }
 setInterval(updateLive,30000);
 render();
